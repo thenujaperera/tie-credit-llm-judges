@@ -1,6 +1,6 @@
 # Tie credit in LLM-judge evaluation: code and data
 
-Code and data for **"How Much of a Language Model Judge's Kendall Tau Comes from Ties? Re-scoring Published Comparisons with Tie Credit"** (IEEE Access draft, Nov 2026).
+Code and data for **"What Choosing Language Model Judges by Kendall's Tau-b Costs: Ties, Leaderboards and Best-of-n Selection"** (IEEE Access draft, Nov 2026).
 
 ### The `tiecredit` tool
 
