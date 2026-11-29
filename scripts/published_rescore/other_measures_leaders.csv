@@ -1,0 +1,9 @@
+study,aspect,leader_tau,leader_rho,leader_r,leader_D,same_leader_all,tau_leader_equals_rho_leader,chatgpt_beats_all_tau,chatgpt_beats_all_rho,chatgpt_beats_all_r,chatgpt_beats_all_D,best_other_by_tau
+Wang et al.,coherence,ChatGPT stars,ChatGPT stars,ChatGPT stars,bart_score_cnn_src_hypo,False,True,True,True,True,False,bart_score_cnn_src_hypo
+Wang et al.,relevance,ChatGPT stars,ChatGPT stars,ChatGPT stars,ChatGPT stars,True,True,True,True,True,True,bart_score_cnn_src_hypo
+Wang et al.,consistency,ChatGPT stars,ChatGPT stars,ChatGPT stars,bart_score_para_src_hypo,False,True,True,True,True,False,bart_score_para_src_hypo
+Wang et al.,fluency,ChatGPT stars,bart_score_para_src_hypo,bart_score_para_src_hypo,bart_score_para_src_hypo,False,False,True,False,False,False,bart_score_para_src_hypo
+Shen et al.,coherence,GPT-4 rts,GPT-4 rts,ChatGPT rts,ChatGPT rts,False,True,,,,,
+Shen et al.,consistency,GPT-4 rts,GPT-4 rts,GPT-4 rts,ChatGPT rts,False,True,,,,,
+Shen et al.,fluency,GPT-4 rts,GPT-4 rts,GPT-4 rts,GPT-4 rts,True,True,,,,,
+Shen et al.,relevance,GPT-4 rts,ChatGPT rts,ChatGPT rts,ChatGPT rts,False,False,,,,,

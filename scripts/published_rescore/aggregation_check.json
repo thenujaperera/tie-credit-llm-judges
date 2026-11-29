@@ -1,0 +1,10 @@
+{
+ "comparisons": 204,
+ "max_abs_identity_error": 2.7755575615628914e-16,
+ "sign_drand_differs_from_dd": 0,
+ "sign_dtau_differs_from_drand": 33,
+ "sign_dtau_differs_from_dd": 33,
+ "reversal_dtau_pos_dtc_gt_dtau": 22,
+ "dtau_pos": 114,
+ "compared_nonzero": 204
+}

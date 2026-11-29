@@ -21,6 +21,11 @@ P = "scripts/published_rescore"
 print("Shipped results vs fresh run:")
 same(f"{O}/rescore/rescore_all.csv", f"{P}/rescore_all.csv", "pairwise re-score, 204 comparisons (Tables VII and XIII-XV)")
 same(f"{O}/tc/tiecredit_methods.csv", f"{P}/tiecredit_methods.csv", "tie credit per method (Tables IV-V)")
+same(f"{O}/other/other_measures.csv", f"{P}/other_measures.csv", "other correlation measures, Wang and Shen")
+same(f"{O}/other/other_measures_leaders.csv", f"{P}/other_measures_leaders.csv", "leaders under tau-b, Spearman, Pearson and D")
+if os.path.exists(f"{O}/other/aggregation_check.json"):
+    good = json.load(open(f"{O}/other/aggregation_check.json")) == json.load(open(f"{P}/aggregation_check.json")); ok &= good
+    print(f"  {'OK  ' if good else 'DIFF'}  leaderboard-level identity check (aggregation_check.json)")
 same(f"{O}/tc/leaderboards.csv", f"{P}/leaderboards.csv", "leaderboards, 9 of 20 leaders change (Table VI)")
 same(f"{O}/geval/geval_rescore.csv", "results_geval/geval_rescore.csv", "G-Eval re-score")
 same(f"{O}/current/decision_gemini-decision-1_scores.csv", "results_current_judge/decision_gemini-decision-1_scores.csv", "2026 run: 3,200 scores replayed from cache")

@@ -27,7 +27,7 @@ for r in P.itertuples():
                      x_tie=ta.tie_loss_pred - tb.tie_loss_pred, x_top=ta.tied_top - tb.tied_top,
                      x_tc=TC.loc[ka].tc - TC.loc[kb].tc if have_tc else np.nan, x_ties=TC.loc[ka].ties - TC.loc[kb].ties if have_tc else np.nan,
                      x_dtau=TC.loc[ka].tau - TC.loc[kb].tau if have_tc else np.nan))
-X = pd.DataFrame(rows); X.to_csv(f"{d}/prediction.csv", index=False)
+X = pd.DataFrame(rows).round(9); X.to_csv(f"{d}/prediction.csv", index=False)
 Z = X.dropna(subset=["x_tc"]).reset_index(drop=True)          # the 204 comparisons that have a published tau-b and tie credit
 rng = np.random.default_rng(0)
 def ci(f, n=2000):
@@ -57,7 +57,7 @@ for st in Z.study.unique():
     pred[te] = np.c_[np.ones(te.sum()), Z.x_tie[te], Z.x_dtau[te]] @ b_
 S["two_var_loso_r2"] = float(1 - ((Z.y - pred) ** 2).sum() / ((Z.y - Z.y.mean()) ** 2).sum())
 # the formula for one judge: predicted tie loss against the tie loss the picks actually show, over all methods
-M_ = T.reset_index()
+M_ = T.reset_index().round(9)
 S["method_n"] = len(M_); S["method_spearman"] = float(spearmanr(M_.tie_loss_pred, M_.tie_loss).statistic)
 S["method_r2"] = float(pearsonr(M_.tie_loss_pred, M_.tie_loss).statistic ** 2); S["method_slope"] = float(np.polyfit(M_.tie_loss_pred, M_.tie_loss, 1)[0])
 S["method_mean_pred"] = float(M_.tie_loss_pred.mean()); S["method_mean_obs"] = float(M_.tie_loss.mean())

@@ -46,6 +46,11 @@ $PY scripts/real_flip.py > $O/real_flip_log.txt
 step "8. Table III: our tau-b against the values printed in the four papers"
 $PY -I scripts/published_rescore/check_published.py $O/tc/tiecredit_methods.csv
 
+step "8a. Leaderboard-level identity check and other correlation measures (Wang et al., Shen et al.)"
+mkdir -p $O/other
+$PY -I scripts/tiecredit/check_aggregation.py scripts/published_rescore/tiecredit_methods.csv scripts/published_rescore/rescore_all.csv $O/other/aggregation_check.json > $O/other/log.txt
+$PY -I scripts/published_rescore/other_measures.py $X/wang/data/summeval.json $X/shen $O/other >> $O/other/log.txt
+
 step "8b. Downstream cost (best-of-16, system ranking), leaders chosen on half the documents, tie-breaking and predictors of the cost, and selection by tau-b: no API calls, about 2 minutes"
 mkdir -p $O/downstream
 $PY -I scripts/downstream/downstream.py $X/geval/results $X/wang/data/summeval.json $X/shen $X/chiang/results \
