@@ -88,7 +88,7 @@ def prob_score(out, top, cot):
     cand = {}
     for c in lps[start].get("top_logprobs", []):
         s = c["token"].strip()
-        if s.isdigit() and 1 <= int(s) <= top: cand[int(s)] = cand.get(int(s), 0) + math.exp(c["logprob"])
+        if s.isascii() and s.isdigit() and 1 <= int(s) <= top: cand[int(s)] = cand.get(int(s), 0) + math.exp(c["logprob"])
     if not cand: return np.nan
     if top == 10 and 1 in cand and toks[start].strip() == "1" and start + 1 < len(lps):
         p0 = sum(math.exp(c["logprob"]) for c in lps[start + 1].get("top_logprobs", []) if c["token"].strip() == "0")
