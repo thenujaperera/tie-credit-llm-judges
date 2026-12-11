@@ -300,3 +300,39 @@ for r in LBd[LBd.top_changes].itertuples():
                    cost_random=(b - a).mean(), cost_second=(b - c).mean(), cost_second_lo=np.percentile(bc, 2.5), cost_second_hi=np.percentile(bc, 97.5)))
 TB = pd.DataFrame(tb); TB.to_csv(f"{out_dir}/tiebreak.csv", index=False)
 print("=== Best-of-n cost of the tau-b leader when its ties are broken by a second signal"); print(TB.round(3).to_string())
+
+# =====================================================================================================
+# v32 addition (review of v31, point 1): break the tau-b leader's ties with a signal that is independent of BOTH
+# leaders. The v24 test above uses the mean of 20 (= the G-Eval Somers' D leader) and plain BARTScore (a relative of
+# the Wang et al. Somers' D leaders), so it is close to circular. Here the second signal is a judge-free metric that
+# is neither leader in any of the nine leaderboards: BERTScore F1 and ROUGE-L F1, as released by Wang et al. for the
+# same SummEval summaries (same document and system ids in all three studies). We also break the Somers' D leader's
+# ties the same way, so that "keep the tau-b leader and add a tie-breaker" can be set against "switch judge".
+#  (3) tiebreak_independent.csv. Separate random stream (seed 3), so nothing above changes.
+# =====================================================================================================
+rng3 = np.random.default_rng(3)
+WSC = {(doc, sid): s['scores'] for doc in W for sid, s in W[doc]['sys_summs'].items()}
+def pick_ext(m, metric, keys):
+    out = []
+    for k in keys:
+        sids, p, h = m[k]; p = np.round(np.asarray(p, float), 9); h = np.asarray(h, float)
+        q = np.round(np.array([float(WSC[(k, s)][metric]) for s in sids]), 9)
+        p2 = np.where(~np.isnan(p), p, -np.inf); T = p2 == p2.max(); T2 = T & (q == q[T].max()); out.append(h[T2].mean())
+    return np.array(out)
+ti = []
+for r in LBd[LBd.top_changes].itertuples():
+    mt, md = M[(r.study, r.aspect, r.top_tau)], M[(r.study, r.aspect, r.top_d)]
+    keys = sorted(set(mt) & set(md))
+    a, b = per_doc(mt, keys)[0], per_doc(md, keys)[0]
+    for metric in ("bert_score_f", "rougel_f"):
+        c, e = pick_ext(mt, metric, keys), pick_ext(md, metric, keys)
+        ix = rng3.integers(0, len(keys), (2000, len(keys)))
+        ci = lambda v: (np.percentile(v[ix].mean(1), 2.5), np.percentile(v[ix].mean(1), 97.5))
+        lo1, hi1 = ci(b - c); lo2, hi2 = ci(e - c)
+        ti.append(dict(study=r.study, aspect=r.aspect, tau_leader=r.top_tau, d_leader=r.top_d, signal=metric,
+                       bon_tau_random=a.mean(), bon_tau_broken=c.mean(), bon_d_random=b.mean(), bon_d_broken=e.mean(),
+                       cost_random=(b - a).mean(), cost_tau_broken=(b - c).mean(), cost_tau_broken_lo=lo1, cost_tau_broken_hi=hi1,
+                       cost_both_broken=(e - c).mean(), cost_both_broken_lo=lo2, cost_both_broken_hi=hi2,
+                       tiebreak_gain_tau=(c - a).mean(), tiebreak_gain_d=(e - b).mean()))
+TI = pd.DataFrame(ti); TI.to_csv(f"{out_dir}/tiebreak_independent.csv", index=False)
+print("=== Ties broken by a signal independent of both leaders (BERTScore F1, ROUGE-L F1)"); print(TI.round(3).to_string())

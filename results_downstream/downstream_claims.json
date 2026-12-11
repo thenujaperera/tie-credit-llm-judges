@@ -38,6 +38,30 @@
  "tb_cost_max": 0.0266666666666666,
  "tb_cost_random_mean": 0.0649643242559909,
  "tb_cost_second_mean": 0.001944444444444433,
+ "ti": {
+  "bert_score_f": {
+   "cost_random": 0.1127453092,
+   "cost_tau_broken": 0.0020166212,
+   "cost_both_broken": 0.039382716,
+   "tau_broken_sig_pos": 1,
+   "tau_broken_sig_neg": 0,
+   "both_sig_pos": 1,
+   "both_sig_neg": 0,
+   "both_d_ahead": 7,
+   "both_tau_ahead": 1
+  },
+  "rougel_f": {
+   "cost_random": 0.1127453092,
+   "cost_tau_broken": 0.0655351398,
+   "cost_both_broken": 0.0906790123,
+   "tau_broken_sig_pos": 2,
+   "tau_broken_sig_neg": 0,
+   "both_sig_pos": 2,
+   "both_sig_neg": 0,
+   "both_d_ahead": 8,
+   "both_tau_ahead": 0
+  }
+ },
  "pred_n": 204,
  "pred_method_n": 124,
  "pred_method_r2": 0.9144786014429579,
