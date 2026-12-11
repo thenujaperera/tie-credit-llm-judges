@@ -24,6 +24,9 @@ out = dict(comparisons=int(len(x)), max_abs_identity_error=err,
            sign_dtau_differs_from_drand=int((np.sign(x.dtau) != np.sign(x.drand))[nz].sum()),
            sign_dtau_differs_from_dd=int((np.sign(x.dtau) != np.sign(x.dd))[nz].sum()),
            reversal_dtau_pos_dtc_gt_dtau=int(((x.dtau > 0) & (x.dtc > x.dtau)).sum()),
-           dtau_pos=int((x.dtau > 0).sum()), compared_nonzero=int(nz.sum()))
+           dtau_pos=int((x.dtau > 0).sum()), compared_nonzero=int(nz.sum()),
+           # Shen et al. is scored once over the pooled items (level "dataset"); the identity is checked there too
+           pooled_comparisons=int((x.level == "dataset").sum()),
+           pooled_max_abs_identity_error=float(np.abs(x.dtau - x.drand - x.dtc)[x.level == "dataset"].max()))
 print(json.dumps(out, indent=1))
 if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], "w"), indent=1)

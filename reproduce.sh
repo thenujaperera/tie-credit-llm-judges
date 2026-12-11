@@ -50,6 +50,7 @@ step "8a. Leaderboard-level identity check and other correlation measures (Wang 
 mkdir -p $O/other
 $PY -I scripts/tiecredit/check_aggregation.py scripts/published_rescore/tiecredit_methods.csv scripts/published_rescore/rescore_all.csv $O/other/aggregation_check.json > $O/other/log.txt
 $PY -I scripts/published_rescore/other_measures.py $X/wang/data/summeval.json $X/shen $O/other >> $O/other/log.txt
+$PY -I scripts/published_rescore/power_check.py scripts/published_rescore/rescore_all.csv $O/other/power_check_topical_chat.csv >> $O/other/log.txt
 
 step "8b. Downstream cost (best-of-16, system ranking), leaders chosen on half the documents, tie-breaking and predictors of the cost, and selection by tau-b: no API calls, about 2 minutes"
 mkdir -p $O/downstream
