@@ -1,0 +1,19 @@
+{
+ "score_rows": 3200,
+ "score_rows_unique_doc_system_aspect": 3200,
+ "score_rows_missing_integer_or_weighted": 0,
+ "cache_records": 3156,
+ "distinct_prompts": 3092,
+ "extra_records": 64,
+ "prompts_with_repeats": 59,
+ "repeat_count_histogram": {
+  "2": 54,
+  "3": 5
+ },
+ "repeats_with_identical_response": 59,
+ "repeats_within_3_records_of_each_other": 57,
+ "max_seconds_between_repeats": 5.976,
+ "records_with_error_or_bad_probabilities": 0,
+ "rule_for_repeats": "the client loads the cache in file order into a dict keyed by the request hash, so the LAST record of a repeated prompt is used; all repeats are identical, so first, last or any record gives the same scores",
+ "cause_of_repeats": "the run used 4 parallel workers; when two workers asked the same prompt (a word-for-word duplicate summary) before the first answer was written, both called the API"
+}
