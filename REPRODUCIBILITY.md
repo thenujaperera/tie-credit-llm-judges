@@ -105,7 +105,7 @@ The same gap in Chiang and Lee's files also affects the older pairwise best-of-n
 (they matched), but the methods compared do not always pick from the same outputs. Re-computed with aligned sets,
 the 100 Chiang and Lee comparisons change by at most 0.028 (median 0); 2 small differences change sign (-0.004 to
 +0.014 and -0.004 to +0.013), neither among the τ-b vs d disagreements, and the 3 Chiang and Lee disagreements keep
-their sign. No leaderboard whose leader changes is from Chiang and Lee. To be aligned in the next paper version.
+their sign. No leaderboard whose leader changes is from Chiang and Lee. Aligned for paper v38 (PR 26); a second clean full run of `reproduce.sh` on 20 Dec 2026 then reported "everything reproduced".
 
 ## 6. Known differences from the published papers (Table 3)
 

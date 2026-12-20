@@ -33,8 +33,8 @@ dec = lambda b: b.judge.str.startswith("decision")
 same(f"{O}/current/current_judge_summary.csv", "results_current_judge/current_judge_summary.csv", "2026 run summary (Table XVI)", dec)
 same(f"{O}/current/current_judge_compare.csv", "results_current_judge/current_judge_compare.csv", "2026 run whole vs weighted (Table XVI)", dec)
 for c in ("red", "white"):
-    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Table XVII)")
-    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Table XVII)")
+    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Table XIX)")
+    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Table XIX)")
 
 print("Downstream cost (best-of-16, system ranking, selection by tau-b) vs fresh run (equal to 1e-9; last-digit float differences are not DIFFs):")
 for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "pairwise comparisons, 206 rows"), ("leader_cost", "9 leaderboards whose leader changes"),
@@ -46,7 +46,12 @@ for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "
 print("Held-out judge selection on all 20 leaderboards:")
 for f, lab in (("selection_per_leaderboard", "8 rules x 20 leaderboards, 500 splits"), ("selection_per_leaderboard_boot", "cluster bootstrap per leaderboard + Holm"),
                ("selection_shen_within_doc", "Shen within-document panel"), ("selection_2026_panel", "2026 judge panel"), ("selection_loso", "leave one system out")):
-    same(f"{O}/selection/{f}.csv", f"results_selection/{f}.csv", lab)
+    same(f"{O}/selection/{f}.csv", f"results_selection/{f}.csv", lab + " (Table XVIII)")
+if os.path.exists(f"{O}/selection/selection_per_leaderboard.csv"):
+    Ts = f"{O}/tables_selection.json"; json.dump({}, open(Ts, "w"))
+    subprocess.run([sys.executable, "scripts/selection/make_table_selection.py", f"{O}/selection", Ts], check=True, capture_output=True)
+    good = json.load(open(Ts))["TABLE_ALLBOARDS"] == json.load(open("results_tables/tables.json"))["TABLE_ALLBOARDS"]; ok &= good
+    print(f"  {'OK  ' if good else 'DIFF'}  TABLE_ALLBOARDS rebuilt from the fresh files")
 
 print("Second benchmark (WMT24 en-de):")
 if os.path.exists(f"{O}/wmt24/wmt24_metrics.csv"):
@@ -71,7 +76,7 @@ if os.path.exists(f"{O}/rescore/rescore_all.csv"):
     subprocess.run([py, "scripts/current_judge/make_table_current.py", f"{O}/current/current_judge_summary.csv", f"{O}/current/current_judge_compare.csv", T], check=True, capture_output=True)
     new, old = json.load(open(T)), json.load(open("results_tables/tables.json"))
     for k in old:
-        if k.startswith(("TABLE_LEADERCOST", "TABLE_DOWNSTREAM", "TABLE_SELECT", "TABLE_CROSSFIT", "TABLE_PREDICT")): continue   # checked below from the downstream CSVs
+        if k.startswith(("TABLE_ALLBOARDS", "TABLE_LEADERCOST", "TABLE_DOWNSTREAM", "TABLE_SELECT", "TABLE_CROSSFIT", "TABLE_PREDICT")): continue   # checked below from the downstream CSVs
         good = new.get(k) == old[k]; ok &= good
         print(f"  {'OK  ' if good else 'DIFF'}  {k}")
     print(f"  Fig. 1 written to {O}/fig1_scatter.pdf (compare by eye)")

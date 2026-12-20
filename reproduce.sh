@@ -30,7 +30,7 @@ $PY scripts/current_judge/run_current_judge.py --judge decision --model gemini-d
 $PY scripts/current_judge/analyse_current_judge.py $O/current/decision_gemini-decision-1_scores.csv > $O/current/log.txt
 $PY -I scripts/repro/check_gemini_cache.py results_current_judge $O/current/cache_check.json > /dev/null   # repeats, failed answers, missing scores
 
-step "6. Appendix B: rounding ordinary models on the UCI wine data (Table XVII)"
+step "6. Appendix B: rounding ordinary models on the UCI wine data (Table XIX)"
 for c in red white; do
   f=$X/wine/winequality-$c.csv; [ -f $f ] || { echo "no $f, skipping"; continue; }
   (cd $O/metric && $PY ../../scripts/metric/gen_rounding.py wine ../../$f > log_$c.txt && mv gen_rounding_wine.csv gen_rounding_$c.csv \
