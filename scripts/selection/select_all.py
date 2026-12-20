@@ -58,12 +58,21 @@ def eps_grid(groups_pred):
     return np.unique(np.concatenate([[0.0], np.quantile(nz, np.linspace(0, 1, 41)) if len(nz) else []]))
 
 def build(study, aspect, methods, drop_system=None):
+    methods = sorted(methods)
     keys = sorted(set.intersection(*[set(M[(study, aspect, m)]) for m in methods]), key=str)
+    # Chiang & Lee's released files miss a few outputs, and not the same ones for every prompt variant. So every
+    # method is scored on the outputs that ALL methods of the leaderboard rated (matched by system id), in a fixed
+    # order; otherwise methods would pick from different candidate sets and the result would depend on set order.
+    common = {}
+    for k in keys:
+        ids = [[str(s) for s in M[(study, aspect, m)][k][0]] for m in methods]
+        c = set.intersection(*[set(x) for x in ids]) - {drop_system}
+        common[k] = sorted(c) if all(len(x) == len(set(x)) for x in ids) else None
     def arrays(m, k):
         sid, p, h = M[(study, aspect, m)][k]
-        if drop_system is None: return np.asarray(p, float), np.asarray(h, float)
-        keep = np.array([str(s) != drop_system for s in sid]); return np.asarray(p, float)[keep], np.asarray(h, float)[keep]
-    keys = [k for k in keys if np.ptp(arrays(methods[0], k)[1]) > 0 and len(arrays(methods[0], k)[1]) >= 2]
+        pos = {str(s): i for i, s in enumerate(sid)}; idx = [pos[s] for s in common[k]]
+        return np.asarray(p, float)[idx], np.asarray(h, float)[idx]
+    keys = [k for k in keys if common[k] is not None and len(common[k]) >= 2 and np.ptp(arrays(methods[0], k)[1]) > 0]
     G = {"keys": keys, "cl": [cluster_id(study, k) for k in keys], "methods": sorted(methods), "stats": {}, "raw": {}}
     for m in G["methods"]:
         eps = eps_grid([arrays(m, k)[0] for k in keys])

@@ -51,3 +51,12 @@ Ties between methods on a rule are broken by alphabetical method name.
 
 ## Not done
 No new model calls; no new human ratings; no change to rules, endpoint or splits after seeing results.
+
+## Deviation found during the clean reproduction (20 Dec 2026, after the first results)
+A fresh run of `reproduce.sh` gave slightly different numbers. Cause: Chiang & Lee's released files miss a few
+outputs (1,576 to 1,599 of 1,600 per SummEval file), and not the same ones for every prompt variant, so in some
+documents the methods of a Chiang leaderboard rated different candidate sets; which method's human scores were used
+to drop constant groups depended on Python's set order, which changes from run to run. Fix (a bug fix, not a change
+of rules, endpoint or splits): every method of a leaderboard is now scored only on the outputs that all its methods
+rated, matched by system id, in a fixed order. Results were re-run with this fix and checked to be identical under
+different hash seeds. Pre-fix: primary +0.043 [+0.022, +0.055], LOSO 0.022-0.048. After the fix: +0.043 [+0.021, +0.054], LOSO 0.023-0.048; no conclusion changed.

@@ -33,11 +33,11 @@ Chiang & Lee Topical-Chat | groundedness: 54 groups, 6 methods
   full-data leaders Shen et al. | fluency: tau-b GPT-4 rts (csv GPT-4 rts) | d GPT-4 rts (csv GPT-4 rts)
   full-data leaders Shen et al. | relevance: tau-b GPT-4 rts (csv GPT-4 rts) | d ChatGPT rts (csv ChatGPT rts)
   full-data leaders Chiang & Lee SummEval | coherence: tau-b analyze_rate (csv analyze_rate) | d analyze_rate (csv analyze_rate)
-  full-data leaders Chiang & Lee SummEval | consistency: tau-b analyze_rate (csv analyze_rate) | d analyze_rate (csv analyze_rate)
+  full-data leaders Chiang & Lee SummEval | consistency: tau-b rate_explain (csv analyze_rate) | d rate_explain (csv analyze_rate)
   full-data leaders Chiang & Lee SummEval | fluency: tau-b rate_explain (csv rate_explain) | d rate_explain (csv rate_explain)
   full-data leaders Chiang & Lee SummEval | relevance: tau-b rate_explain (csv rate_explain) | d rate_explain (csv rate_explain)
   full-data leaders Chiang & Lee Topical-Chat | naturalness: tau-b rate_explain (csv rate_explain) | d rate_explain (csv rate_explain)
-  full-data leaders Chiang & Lee Topical-Chat | coherence: tau-b rate_explain_auto_cot (csv rate_explain_auto_cot) | d rate_explain_auto_cot (csv rate_explain_auto_cot)
+  full-data leaders Chiang & Lee Topical-Chat | coherence: tau-b rate_explain_auto_cot (csv rate_explain_auto_cot) | d analyze_rate (csv rate_explain_auto_cot)
   full-data leaders Chiang & Lee Topical-Chat | engagingness: tau-b analyze_rate_auto_cot (csv analyze_rate_auto_cot) | d analyze_rate_auto_cot (csv analyze_rate_auto_cot)
   full-data leaders Chiang & Lee Topical-Chat | groundedness: tau-b analyze_rate_auto_cot (csv analyze_rate_auto_cot) | d analyze_rate_auto_cot (csv analyze_rate_auto_cot)
 === main (500 splits)
@@ -54,39 +54,39 @@ Chiang & Lee Topical-Chat | groundedness: 54 groups, 6 methods
 9                  Shen et al. | consistency               0.468  0.589              0.740      0.561             0.121           0.950             0.042       0.008
 10                     Shen et al. | fluency               0.722  0.722              0.663      0.600             0.000           0.000             0.000       1.000
 11                   Shen et al. | relevance               0.218  0.317              0.341      0.217             0.099           0.602             0.046       0.352
-12         Chiang & Lee SummEval | coherence               0.550  0.550              0.524      0.434             0.000           0.004             0.000       0.996
-13       Chiang & Lee SummEval | consistency               0.885  0.877              0.885      0.819            -0.007           0.066             0.124       0.810
-14           Chiang & Lee SummEval | fluency               0.691  0.691              0.690      0.576             0.000           0.048             0.064       0.888
-15         Chiang & Lee SummEval | relevance               0.315  0.327              0.271      0.239             0.012           0.072             0.000       0.928
-16   Chiang & Lee Topical-Chat | naturalness               0.771  0.766              0.756      0.611            -0.004           0.004             0.026       0.970
-17     Chiang & Lee Topical-Chat | coherence               0.546  0.549              0.531      0.585             0.003           0.104             0.076       0.820
-18  Chiang & Lee Topical-Chat | engagingness               0.829  0.830              0.806      0.771             0.001           0.046             0.016       0.938
-19  Chiang & Lee Topical-Chat | groundedness               0.813  0.813              0.756      0.775            -0.001           0.054             0.050       0.896
+12         Chiang & Lee SummEval | coherence               0.545  0.545              0.524      0.437             0.000           0.002             0.000       0.998
+13       Chiang & Lee SummEval | consistency               0.855  0.844              0.852      0.811            -0.011           0.052             0.100       0.848
+14           Chiang & Lee SummEval | fluency               0.694  0.703              0.693      0.580             0.008           0.064             0.034       0.902
+15         Chiang & Lee SummEval | relevance               0.343  0.349              0.289      0.248             0.006           0.032             0.000       0.968
+16   Chiang & Lee Topical-Chat | naturalness               0.751  0.751              0.756      0.611            -0.000           0.018             0.018       0.964
+17     Chiang & Lee Topical-Chat | coherence               0.560  0.563              0.552      0.595             0.003           0.104             0.050       0.846
+18  Chiang & Lee Topical-Chat | engagingness               0.832  0.833              0.813      0.766             0.001           0.026             0.010       0.964
+19  Chiang & Lee Topical-Chat | groundedness               0.812  0.806              0.757      0.771            -0.005           0.064             0.130       0.806
 {
- "primary_mean_ng_diff_d_minus_tau_b_published_20_leaderboards": 0.04305478099235253,
+ "primary_mean_ng_diff_d_minus_tau_b_published_20_leaderboards": 0.04299164205513491,
  "rule_mean_ng": {
-  "tau_b_published": 0.6009475384700516,
-  "tau_b0": 0.6049385658259329,
-  "d": 0.6440023194624042,
-  "tau_rand": 0.6441595440093725,
-  "spearman": 0.6193087039463115,
-  "acc_star": 0.6388645219022102,
-  "direct_utility": 0.6469982128750387,
-  "random": 0.5534418371715546
+  "tau_b_published": 0.6005533381965538,
+  "tau_b0": 0.60463194758805,
+  "d": 0.6435449802516886,
+  "tau_rand": 0.6429551234619648,
+  "spearman": 0.6193298204864737,
+  "acc_star": 0.6404569412059669,
+  "direct_utility": 0.647898856102297,
+  "random": 0.5538797309397056
  },
  "rule_minus_tau_b_published": {
   "tau_b_published": 0.0,
-  "tau_b0": 0.003991027355881386,
-  "d": 0.043054780992352534,
-  "tau_rand": 0.043212005539320864,
-  "spearman": 0.018361165476259978,
-  "acc_star": 0.03791698343215878,
-  "direct_utility": 0.046050674404987016,
-  "random": -0.047505701298497
+  "tau_b0": 0.004078609391496313,
+  "d": 0.04299164205513491,
+  "tau_rand": 0.04240178526541101,
+  "spearman": 0.018776482289920064,
+  "acc_star": 0.0399036030094133,
+  "direct_utility": 0.04734551790574341,
+  "random": -0.046673607256848035
  },
- "d_minus_direct_utility": -0.002995893412634479,
- "changed_9_mean_diff": 0.08478009342311087,
- "unchanged_11_mean_diff": 0.008915889003550241,
+ "d_minus_direct_utility": -0.004353875850608502,
+ "changed_9_mean_diff": 0.08478009342311082,
+ "unchanged_11_mean_diff": 0.008801090935881896,
  "boards_d_better_on_average": 16,
  "boards_tau_better_on_average": 3
 }
@@ -121,67 +121,67 @@ Chiang & Lee Topical-Chat | groundedness: 54 groups, 6 methods
 6                  Shen et al. | consistency -0.0222  0.2523   0.098   1.000
 7                    Shen et al. | coherence -0.0317  0.1473   0.208   1.000
 8                  Wang et al. | consistency -0.0642  0.1418   0.282   1.000
-9                      Wang et al. | fluency -0.0989  0.1273   0.572   1.000
-10         Chiang & Lee SummEval | relevance -0.0085  0.0450   0.588   1.000
-11  Chiang & Lee Topical-Chat | groundedness -0.0547  0.0230   0.592   1.000
+9   Chiang & Lee Topical-Chat | groundedness -0.0602  0.0254   0.554   1.000
+10                     Wang et al. | fluency -0.0989  0.1273   0.572   1.000
+11         Chiang & Lee SummEval | relevance -0.0048  0.0467   0.642   1.000
 12                   Wang et al. | relevance -0.0570  0.1533   0.698   1.000
-13       Chiang & Lee SummEval | consistency -0.0675  0.0430   0.760   1.000
-14     Chiang & Lee Topical-Chat | coherence -0.0251  0.0305   0.968   1.000
-15                     Shen et al. | fluency -0.0145  0.0000   1.000   1.000
-16           Chiang & Lee SummEval | fluency -0.0389  0.0497   1.000   1.000
-17         Chiang & Lee SummEval | coherence -0.0031  0.0071   1.000   1.000
-18   Chiang & Lee Topical-Chat | naturalness -0.0254  0.0253   1.000   1.000
-19  Chiang & Lee Topical-Chat | engagingness -0.0188  0.0173   1.000   1.000
-primary CI [0.021561233140601294, 0.0545676907219593]
-  LOSO drop M0: 0.0465
-  LOSO drop M1: 0.0439
-  LOSO drop M10: 0.0363
-  LOSO drop M11: 0.0411
-  LOSO drop M12: 0.0423
-  LOSO drop M13: 0.0418
+13       Chiang & Lee SummEval | consistency -0.0841  0.0273   0.730   1.000
+14     Chiang & Lee Topical-Chat | coherence -0.0192  0.0319   0.896   1.000
+15           Chiang & Lee SummEval | fluency -0.0324  0.0618   0.956   1.000
+16  Chiang & Lee Topical-Chat | engagingness -0.0141  0.0226   0.972   1.000
+17                     Shen et al. | fluency -0.0145  0.0000   1.000   1.000
+18         Chiang & Lee SummEval | coherence -0.0043  0.0056   1.000   1.000
+19   Chiang & Lee Topical-Chat | naturalness -0.0220  0.0271   1.000   1.000
+primary CI [0.02123269509747848, 0.05407060600619314]
+  LOSO drop M0: 0.0464
+  LOSO drop M1: 0.0436
+  LOSO drop M10: 0.0364
+  LOSO drop M11: 0.0406
+  LOSO drop M12: 0.0421
+  LOSO drop M13: 0.0416
   LOSO drop M14: 0.0453
-  LOSO drop M15: 0.0424
-  LOSO drop M17: 0.0428
-  LOSO drop M2: 0.0438
-  LOSO drop M20: 0.0368
-  LOSO drop M22: 0.0221
-  LOSO drop M23: 0.0386
-  LOSO drop M5: 0.0467
-  LOSO drop M8: 0.0480
+  LOSO drop M15: 0.0420
+  LOSO drop M17: 0.0426
+  LOSO drop M2: 0.0441
+  LOSO drop M20: 0.0363
+  LOSO drop M22: 0.0228
+  LOSO drop M23: 0.0388
+  LOSO drop M5: 0.0462
+  LOSO drop M8: 0.0482
   LOSO drop M9: 0.0387
 {
- "primary_mean_ng_diff_d_minus_tau_b_published_20_leaderboards": 0.04305478099235253,
+ "primary_mean_ng_diff_d_minus_tau_b_published_20_leaderboards": 0.04299164205513491,
  "rule_mean_ng": {
-  "tau_b_published": 0.6009475384700516,
-  "tau_b0": 0.6049385658259329,
-  "d": 0.6440023194624042,
-  "tau_rand": 0.6441595440093725,
-  "spearman": 0.6193087039463115,
-  "acc_star": 0.6388645219022102,
-  "direct_utility": 0.6469982128750387,
-  "random": 0.5534418371715546
+  "tau_b_published": 0.6005533381965538,
+  "tau_b0": 0.60463194758805,
+  "d": 0.6435449802516886,
+  "tau_rand": 0.6429551234619648,
+  "spearman": 0.6193298204864737,
+  "acc_star": 0.6404569412059669,
+  "direct_utility": 0.647898856102297,
+  "random": 0.5538797309397056
  },
  "rule_minus_tau_b_published": {
   "tau_b_published": 0.0,
-  "tau_b0": 0.003991027355881386,
-  "d": 0.043054780992352534,
-  "tau_rand": 0.043212005539320864,
-  "spearman": 0.018361165476259978,
-  "acc_star": 0.03791698343215878,
-  "direct_utility": 0.046050674404987016,
-  "random": -0.047505701298497
+  "tau_b0": 0.004078609391496313,
+  "d": 0.04299164205513491,
+  "tau_rand": 0.04240178526541101,
+  "spearman": 0.018776482289920064,
+  "acc_star": 0.0399036030094133,
+  "direct_utility": 0.04734551790574341,
+  "random": -0.046673607256848035
  },
- "d_minus_direct_utility": -0.002995893412634479,
- "changed_9_mean_diff": 0.08478009342311087,
- "unchanged_11_mean_diff": 0.008915889003550241,
+ "d_minus_direct_utility": -0.004353875850608502,
+ "changed_9_mean_diff": 0.08478009342311082,
+ "unchanged_11_mean_diff": 0.008801090935881896,
  "boards_d_better_on_average": 16,
  "boards_tau_better_on_average": 3,
- "primary_with_shen_within_doc": 0.04496726946957952,
+ "primary_with_shen_within_doc": 0.044904130532361905,
  "primary_ci95": [
-  0.021561233140601294,
-  0.0545676907219593
+  0.02123269509747848,
+  0.05407060600619314
  ],
  "primary_boot_share_le0": 0.0,
- "loso_min": 0.02211941877586986,
- "loso_max": 0.0480283855830267
+ "loso_min": 0.022821004078206232,
+ "loso_max": 0.04817946722533722
 }
