@@ -34,8 +34,8 @@ def line(label, col, df):
     return (f"| {label} | {len(x)} | {int((v < 0).sum())} | {int((v > 0).sum())} | {int((x[f'{col}_hi_tau'] < 0).sum())} | "
             f"{int((x[f'{col}_lo_tau'] > 0).sum())} | {v.mean():+.3f} |")
 rows = ["| Comparisons and use | n | d side better | τ-b side better | d side significantly | τ-b side significantly | Mean gain of the τ-b side |", "|---|---|---|---|---|---|---|",
-        line("τ-b and d disagree: best-of-16 pick (human score)", "bon", D),
-        line("τ-b and d disagree: pick is a human-best summary (share)", "hit", D),
+        line("τ-b and d disagree: best-of-n pick (human score)", "bon", D),
+        line("τ-b and d disagree: pick is a human-best output (share)", "hit", D),
         line("τ-b and d disagree: ranking of systems (τ-b with humans)", "sys", D)]
 T["TABLE_DOWNSTREAM_USES"] = "\n".join(rows)
 
