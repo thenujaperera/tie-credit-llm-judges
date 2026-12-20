@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from ktriage import decisions  # noqa: E402
+from judgeclient import decisions  # noqa: E402
 
 SHORT = {"relevance": "rel", "consistency": "con", "coherence": "coh", "fluency": "flu"}
 DEF = {"relevance": "Relevance: selection of important content from the source. The summary should include only "
@@ -61,7 +61,7 @@ def text_prompt(aspect, src, summ):
 
 
 class TextJudge:
-    """Generative judge with its own cache and throttle (no triage system prompt)."""
+    """Generative judge with its own cache and throttle (no extra system prompt)."""
 
     def __init__(self, kind, model, cache_path, rpm, max_calls, base_url=None, fake=False):
         self.kind, self.model, self.cache_path, self.rpm, self.max_calls, self.fake = kind, model, cache_path, rpm, max_calls, fake

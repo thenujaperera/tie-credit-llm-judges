@@ -32,9 +32,9 @@ same(f"{O}/current/decision_gemini-decision-1_scores.csv", "results_current_judg
 dec = lambda b: b.judge.str.startswith("decision")
 same(f"{O}/current/current_judge_summary.csv", "results_current_judge/current_judge_summary.csv", "2026 run summary (Table XVI)", dec)
 same(f"{O}/current/current_judge_compare.csv", "results_current_judge/current_judge_compare.csv", "2026 run whole vs weighted (Table XVI)", dec)
-for c in ("ktas", "red", "white"):
-    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Tables XVII-XVIII)")
-    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Tables XVII-XVIII)")
+for c in ("red", "white"):
+    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Table XVII)")
+    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Table XVII)")
 
 print("Downstream cost (best-of-16, system ranking, selection by tau-b) vs fresh run (equal to 1e-9; last-digit float differences are not DIFFs):")
 for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "pairwise comparisons, 206 rows"), ("leader_cost", "9 leaderboards whose leader changes"),
@@ -42,9 +42,6 @@ for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "
                ("leader_crossfit", "leaders chosen on a half, scored on the other half"), ("tiebreak", "ties broken by a related second signal"), ("tiebreak_independent", "ties broken by BERTScore or ROUGE-L, independent of both leaders"), ("prediction", "predictors of the cost, 206 comparisons")):
     same(f"{O}/downstream/{f}.csv", f"results_downstream/{f}.csv", lab + " (Tables VIII-XII)")
 
-changed = subprocess.run(["git", "status", "--porcelain", "results_200"], capture_output=True, text=True).stdout.strip()
-print(f"  {'OK  ' if not changed else 'DIFF'}  clinical example outputs in results_200/ unchanged after the cache-only re-run" + ("" if not changed else ":\n" + changed))
-ok &= not changed
 
 print("Paper tables rebuilt from the fresh CSVs:")
 if os.path.exists(f"{O}/rescore/rescore_all.csv"):

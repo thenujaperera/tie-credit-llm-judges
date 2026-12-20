@@ -1,9 +1,8 @@
 """Metric-artefact check on non-LLM models: does rounding a ranker's scores (which can only lose information)
 raise Kendall tau-b against ordinal labels while pair accuracy stays flat or falls?
 Out-of-fold predictions (5-fold) from two ordinary models: multinomial logistic regression (expected label) and
-random-forest regression. Rankings are scored within sets of 5 items, as in the triage study.
-Usage: python gen_rounding.py ktas <ktas_data.csv> <sets.json>
-       python gen_rounding.py wine <winequality-red.csv>      (UCI, sep=';')
+random-forest regression. Rankings are scored within disjoint sets of 5 items.
+Usage: python gen_rounding.py wine <winequality-red.csv>      (UCI, sep=';')
        python gen_rounding.py heart <processed.cleveland.data>  (UCI, label = num 0-4)"""
 import sys, json, numpy as np, pandas as pd
 from scipy.stats import kendalltau
@@ -15,16 +14,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 rng = np.random.default_rng(0)
 kind = sys.argv[1]
-if kind == "ktas":
-    d = pd.read_csv(sys.argv[2], sep=";", encoding="latin-1")
-    feats = ["Group", "Sex", "Age", "Patients number per hour", "Arrival mode", "Injury", "Mental", "Pain", "NRS_pain",
-             "SBP", "DBP", "HR", "RR", "BT", "Saturation"]
-    X = d[feats].apply(lambda c: pd.to_numeric(c.astype(str).str.replace(",", "."), errors="coerce")).values
-    y = d["KTAS_expert"].astype(int).values; high_is_urgent = False
-    S = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-    sets = [np.array(s) for s in (S["sets"] if isinstance(S, dict) else S)] if S else None
-    if S: assert all(isinstance(p, (int, np.integer)) for p in sets[0])
-elif kind == "wine":
+if kind == "wine":
     d = pd.read_csv(sys.argv[2], sep=";"); y = d["quality"].astype(int).values; X = d.drop(columns="quality").values
     high_is_urgent = True; sets = None
 elif kind == "heart":
@@ -63,7 +53,7 @@ for m, score in oof.items():
             r[f"{name}_rt"] = rtau(ww, t, 50)
         r["label_ties"] = sum(t[i] == t[j] for i in range(5) for j in range(i + 1, 5))
         rows.append(r)
-R = pd.DataFrame(rows); R.to_csv(f"gen_rounding_{kind}{'_studysets' if kind == 'ktas' and len(sys.argv) > 3 else ''}.csv", index=False)
+R = pd.DataFrame(rows); R.to_csv(f"gen_rounding_{kind}.csv", index=False)
 print(f"sets: {len(sets)}, label ties per set {R.label_ties.mean() / 2 if False else R[R.model=='logistic'].label_ties.mean():.2f}")
 for m in oof:
     g = R[R.model == m]
