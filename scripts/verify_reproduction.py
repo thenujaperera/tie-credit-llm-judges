@@ -32,9 +32,9 @@ same(f"{O}/current/decision_gemini-decision-1_scores.csv", "results_current_judg
 dec = lambda b: b.judge.str.startswith("decision")
 same(f"{O}/current/current_judge_summary.csv", "results_current_judge/current_judge_summary.csv", "2026 run summary (Table XVI)", dec)
 same(f"{O}/current/current_judge_compare.csv", "results_current_judge/current_judge_compare.csv", "2026 run whole vs weighted (Table XVI)", dec)
-for c in ("ktas", "red", "white"):
-    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Tables XVII-XVIII)")
-    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Tables XVII-XVIII)")
+for c in ("red", "white"):
+    same(f"{O}/metric/gen_rounding_{c}.csv", f"results_metric/gen_rounding/gen_rounding_{c}.csv", f"rounding check, {c} (Table XVII)")
+    same(f"{O}/metric/acc_rounding_{c}.csv", f"results_metric/acc_rounding/acc_rounding_{c}.csv", f"rounding check acc*, {c} (Table XVII)")
 
 print("Downstream cost (best-of-16, system ranking, selection by tau-b) vs fresh run (equal to 1e-9; last-digit float differences are not DIFFs):")
 for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "pairwise comparisons, 206 rows"), ("leader_cost", "9 leaderboards whose leader changes"),
@@ -42,9 +42,25 @@ for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "
                ("leader_crossfit", "leaders chosen on a half, scored on the other half"), ("tiebreak", "ties broken by a related second signal"), ("tiebreak_independent", "ties broken by BERTScore or ROUGE-L, independent of both leaders"), ("prediction", "predictors of the cost, 206 comparisons")):
     same(f"{O}/downstream/{f}.csv", f"results_downstream/{f}.csv", lab + " (Tables VIII-XII)")
 
-changed = subprocess.run(["git", "status", "--porcelain", "results_200"], capture_output=True, text=True).stdout.strip()
-print(f"  {'OK  ' if not changed else 'DIFF'}  clinical example outputs in results_200/ unchanged after the cache-only re-run" + ("" if not changed else ":\n" + changed))
-ok &= not changed
+
+print("Held-out judge selection on all 20 leaderboards:")
+for f, lab in (("selection_per_leaderboard", "8 rules x 20 leaderboards, 500 splits"), ("selection_per_leaderboard_boot", "cluster bootstrap per leaderboard + Holm"),
+               ("selection_shen_within_doc", "Shen within-document panel"), ("selection_2026_panel", "2026 judge panel"), ("selection_loso", "leave one system out")):
+    same(f"{O}/selection/{f}.csv", f"results_selection/{f}.csv", lab)
+
+print("Second benchmark (WMT24 en-de):")
+if os.path.exists(f"{O}/wmt24/wmt24_metrics.csv"):
+    for f, lab in (("wmt24_metrics", "per-metric tau-b, d, tie credit and picks"), ("wmt24_leaders", "leaders by tau-b and by d"), ("wmt24_splits_summary", "500 held-out document splits")):
+        same(f"{O}/wmt24/{f}.csv", f"results_wmt24/{f}.csv", lab)
+    def close(a, b):
+        if isinstance(a, dict): return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+        if isinstance(a, list): return len(a) == len(b) and all(close(x, y) for x, y in zip(a, b))
+        if isinstance(a, float): return abs(a - b) <= 1e-9 * max(1.0, abs(b))
+        return a == b
+    good = close(json.load(open(f"{O}/wmt24/wmt24_contrast.json")), json.load(open("results_wmt24/wmt24_contrast.json"))); ok &= good
+    print(f"  {'OK  ' if good else 'DIFF'}  gemba_esa vs MetricX-24-Hybrid-QE contrast (wmt24_contrast.json)")
+else:
+    print("  SKIP  no WMT24 data downloaded")
 
 print("Paper tables rebuilt from the fresh CSVs:")
 if os.path.exists(f"{O}/rescore/rescore_all.csv"):

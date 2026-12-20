@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "current_judge"))
-from ktriage import decisions                       # noqa: E402
+from judgeclient import decisions                    # noqa: E402
 from run_current_judge import DEF, LEVELS, load     # noqa: E402  (same definitions and 1-5 labels as the 2026 run)
 
 SCALES = {3: ["1: poor", "2: fair", "3: good"], 5: LEVELS,

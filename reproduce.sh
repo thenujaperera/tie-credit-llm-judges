@@ -29,39 +29,42 @@ $PY scripts/current_judge/run_current_judge.py --judge decision --model gemini-d
     --geval-dir $X/geval/results --out $O/current --max-calls 0
 $PY scripts/current_judge/analyse_current_judge.py $O/current/decision_gemini-decision-1_scores.csv > $O/current/log.txt
 
-step "6. Appendix B: rounding ordinary models (Tables XVII-XVIII)"
-(cd $O/metric && $PY ../../scripts/metric/gen_rounding.py ktas ../../data/ktas_data.csv > log_ktas.txt \
-  && $PY ../../scripts/metric/acc_rounding.py ../../scripts/metric/gen_rounding.py ktas ../../data/ktas_data.csv >> log_ktas.txt)
+step "6. Appendix B: rounding ordinary models on the UCI wine data (Table XVII)"
 for c in red white; do
   f=$X/wine/winequality-$c.csv; [ -f $f ] || { echo "no $f, skipping"; continue; }
   (cd $O/metric && $PY ../../scripts/metric/gen_rounding.py wine ../../$f > log_$c.txt && mv gen_rounding_wine.csv gen_rounding_$c.csv \
     && $PY ../../scripts/metric/acc_rounding.py ../../scripts/metric/gen_rounding.py wine ../../$f >> log_$c.txt && mv acc_rounding_wine.csv acc_rounding_$c.csv)
 done
 
-step "7. Appendix B: clinical example from cached answers (0 new requests)"
-$PY scripts/soundness.py > $O/soundness_log.txt
-$PY scripts/tie_credit.py > $O/tie_credit_log.txt
-$PY scripts/real_flip.py > $O/real_flip_log.txt
-
-step "8. Table III: our tau-b against the values printed in the four papers"
+step "7. Table III: our tau-b against the values printed in the four papers"
 $PY -I scripts/published_rescore/check_published.py $O/tc/tiecredit_methods.csv
 
-step "8a. Leaderboard-level identity check and other correlation measures (Wang et al., Shen et al.)"
+step "7a. Leaderboard-level identity check and other correlation measures (Wang et al., Shen et al.)"
 mkdir -p $O/other
 $PY -I scripts/tiecredit/check_aggregation.py scripts/published_rescore/tiecredit_methods.csv scripts/published_rescore/rescore_all.csv $O/other/aggregation_check.json > $O/other/log.txt
 $PY -I scripts/published_rescore/other_measures.py $X/wang/data/summeval.json $X/shen $O/other >> $O/other/log.txt
 $PY -I scripts/published_rescore/power_check.py scripts/published_rescore/rescore_all.csv $O/other/power_check_topical_chat.csv >> $O/other/log.txt
 
-step "8b. Downstream cost (best-of-16, system ranking), leaders chosen on half the documents, tie-breaking and predictors of the cost, and selection by tau-b: no API calls, about 2 minutes"
+step "7b. Downstream cost (best-of-16, system ranking), leaders chosen on half the documents, tie-breaking and predictors of the cost, and selection by tau-b: no API calls, about 2 minutes"
 mkdir -p $O/downstream
 $PY -I scripts/downstream/downstream.py $X/geval/results $X/wang/data/summeval.json $X/shen $X/chiang/results \
     scripts/published_rescore/rescore_all.csv results_current_judge/decision_gemini-decision-1_scores.csv $O/downstream > $O/downstream/log.txt
 $PY -I scripts/downstream/leader_cost.py scripts/published_rescore/leaderboards.csv $O/downstream >> $O/downstream/log.txt
 $PY -I scripts/downstream/select_by_tau.py $X/geval/results results_current_judge/decision_gemini-decision-1_scores.csv $O/downstream >> $O/downstream/log.txt
 $PY -I scripts/downstream/predict_cost.py $O/downstream scripts/published_rescore/tiecredit_methods.csv >> $O/downstream/log.txt
-# the paper's downstream tables and quoted numbers are rebuilt from these CSVs and checked in step 9
+# the paper's downstream tables and quoted numbers are rebuilt from these CSVs and checked in step 8
 echo '{}' > $O/downstream/tables_check.json
 $PY -I scripts/downstream/make_tables_downstream.py $O/downstream $O/downstream/tables_check.json > $O/downstream/claims_log.txt
 
-step "9. Compare everything with the shipped files and the paper tables"
+if [ "${1:-}" != "quick" ]; then
+step "7b2. Held-out judge selection on all 20 leaderboards, 8 rules, cluster bootstrap (frozen plan scripts/selection/PROTOCOL.md) - slow, about 10 minutes"
+$PY -I scripts/selection/select_all.py $X/geval/results $X/wang/data/summeval.json $X/shen $X/chiang/results \
+    results_current_judge/decision_gemini-decision-1_scores.csv scripts/published_rescore/leaderboards.csv $O/selection > /dev/null
+fi
+
+step "7c. Second benchmark: WMT24 en-de best-of-17 selection (frozen protocol in scripts/wmt24/PROTOCOL.md; no API calls)"
+mkdir -p $O/wmt24
+if [ -d $X/mt-metrics-eval-v2/wmt24 ]; then $PY -I scripts/wmt24/wmt24_select.py $X/mt-metrics-eval-v2/wmt24 $O/wmt24 > /dev/null; else echo "no WMT24 data, skipping"; fi
+
+step "8. Compare everything with the shipped files and the paper tables"
 $PY scripts/verify_reproduction.py $O

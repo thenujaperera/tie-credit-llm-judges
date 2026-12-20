@@ -39,13 +39,14 @@ pip install -r requirements.txt
 
 If a clone made before `.gitattributes` existed has Windows line endings (bash prints `\r: command not found`), run `git config core.autocrlf false; git rm --cached -rq .; git reset --hard` once on the fresh clone.
 
-`reproduce.sh` runs, in order: the tool self-tests; tie credit per method and the leaderboards (Tables IV-VI); the pairwise re-score with bootstrap intervals and Benjamini-Hochberg q-values (Tables VII and XIII-XV, Fig. 1); the 2026 Gemini Decision 1 run **replayed from its cached answers** with `--max-calls 0`, so no request can be made (Table XVI); the leaderboard-level identity check and the Spearman and Pearson check of Wang et al. and Shen et al.; the downstream cost of choosing a judge by τ-b (best-of-16 selection, system ranking, leaders chosen on half the documents, tie-breaking by a second signal, predictors of the cost, and choosing among read-outs of one judge; Tables VIII-XII; about 2 minutes); the rounding checks on KTAS and wine (Tables XVII-XVIII); and the clinical example from cached answers. `scripts/verify_reproduction.py` then compares every output with the shipped file and rebuilds the paper tables (`results_tables/tables.json`). All random steps use fixed seeds. Table III (agreement with the published values) is checked by `scripts/published_rescore/check_published.py`.
+`reproduce.sh` runs, in order: the tool self-tests; tie credit per method and the leaderboards (Tables IV-VI); the pairwise re-score with bootstrap intervals and Benjamini-Hochberg q-values (Tables VII and XIII-XV, Fig. 1); the 2026 Gemini Decision 1 run **replayed from its cached answers** with `--max-calls 0`, so no request can be made (Table XVI); the leaderboard-level identity check and the Spearman and Pearson check of Wang et al. and Shen et al.; the downstream cost of choosing a judge by τ-b (best-of-16 selection, system ranking, leaders chosen on half the documents, tie-breaking by a second signal, predictors of the cost, and choosing among read-outs of one judge; Tables VIII-XII; about 2 minutes); the rounding checks on the UCI wine data (Table XVII); and the second benchmark, WMT24 en-de best-of-17 selection (`scripts/wmt24/`, frozen protocol in `scripts/wmt24/PROTOCOL.md`, results in `results_wmt24/`). `scripts/verify_reproduction.py` then compares every output with the shipped file and rebuilds the paper tables (`results_tables/tables.json`). All random steps use fixed seeds. Table III (agreement with the published values) is checked by `scripts/published_rescore/check_published.py`.
 
 The third-party inputs come from:
 - G-Eval: https://github.com/nlpyang/geval (`results/gpt4_*_detailed.json`)
 - Wang et al.: https://github.com/krystalan/chatgpt_as_nlg_evaluator (`data/summeval.json`)
 - Shen et al.: https://github.com/DAMO-NLP-SG/LLM_summeval (`summeval.json`, `eval_model_generations/`; `fetch_data.sh` renames `eval_M10_generations` to `M10` etc., which the script expects)
 - Chiang & Lee: https://github.com/d223302/A-Closer-Look-To-LLM-Evaluation (`results/summeval`, `results/topical_chat`)
+- WMT24 (mt-metrics-eval v2): https://data.statmt.org/wmt26/mt-metrics-eval-v2.tgz (only the `wmt24/` folder is used)
 - Wine Quality: https://archive.ics.uci.edu/dataset/186/wine+quality (if the download fails, put `winequality-red.csv` and `winequality-white.csv` in `external/wine/`)
 
 Individual steps, if you want to run them by hand:
@@ -60,9 +61,9 @@ Re-running the 2026 judge live (new requests, needs `GEMINI_API_KEY`) is optiona
 
 ---
 
-### Appendix B checks (KTAS, cache only)
+### Appendix B checks
 
-`scripts/metric/` (rounding and level-vs-expected checks on KTAS and the UCI wine data; `results_metric/`), `scripts/tie_credit.py`, `scripts/real_flip.py` and `scripts/review12.py` read the per-set CSVs and cached answers in `results_200/gemini-decision-1/`.
+`scripts/metric/` holds the rounding and level-vs-expected checks on the UCI wine data (results in `results_metric/`).
 
 ## Layout
 
@@ -71,16 +72,8 @@ scripts/tiecredit/         tiecredit.py (the tool) and its test
 scripts/published_rescore/ re-scoring of the four published studies, table and figure generators, shipped CSVs
 scripts/geval/             G-Eval re-score (results in results_geval/)
 scripts/metric/            rounding / level-vs-expected checks (results in results_metric/)
-scripts/*.py               Appendix B KTAS checks (cache only)
-results_200/gemini-decision-1/  cached decision-model answers and per-set CSVs (KTAS)
-data/ktas_data.csv         KTAS dataset (Moon et al. 2019, PLOS ONE, CC BY 4.0)
-```
-
-### Appendix B (clinical example), cache only
-
-`ktriage/` (the decision-model client and set sampler) and `scripts/soundness.py` are kept only so that the clinical example re-runs from the cached answers, with no new requests:
-
-```bash
-python scripts/tie_credit.py      # writes results_200/gemini-decision-1/tie_credit.csv (direct_set TC 0.101; pair accuracy (1+d)/2)
+scripts/current_judge/     2026 judge run (cached answers in results_current_judge/)
+scripts/wmt24/             WMT24 second benchmark (results in results_wmt24/)
+judgeclient/               cached client for the Gemini Decisions API
 ```
 

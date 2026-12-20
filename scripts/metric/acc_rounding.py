@@ -1,7 +1,7 @@
 """Adds tie-calibrated pairwise accuracy (acc*, Deutsch et al., group-by-item, epsilon tuned per variant) to the
 rounding check of gen_rounding.py. Same data, models, folds and sets as gen_rounding.py (it is executed up to the
 point where the out-of-fold predictions and the sets exist).
-Usage: python acc_rounding.py <gen_rounding.py> ktas <ktas_data.csv> | wine <winequality-*.csv>"""
+Usage: python acc_rounding.py <gen_rounding.py> wine <winequality-*.csv>"""
 import sys, numpy as np, pandas as pd
 src = open(sys.argv[1]).read().split("def pacc(")[0]
 sys.argv = sys.argv[1:]
