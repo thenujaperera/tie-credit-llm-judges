@@ -43,6 +43,11 @@ for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "
     same(f"{O}/downstream/{f}.csv", f"results_downstream/{f}.csv", lab + " (Tables VIII-XII)")
 
 
+print("Held-out judge selection on all 20 leaderboards:")
+for f, lab in (("selection_per_leaderboard", "8 rules x 20 leaderboards, 500 splits"), ("selection_per_leaderboard_boot", "cluster bootstrap per leaderboard + Holm"),
+               ("selection_shen_within_doc", "Shen within-document panel"), ("selection_2026_panel", "2026 judge panel"), ("selection_loso", "leave one system out")):
+    same(f"{O}/selection/{f}.csv", f"results_selection/{f}.csv", lab)
+
 print("Second benchmark (WMT24 en-de):")
 if os.path.exists(f"{O}/wmt24/wmt24_metrics.csv"):
     for f, lab in (("wmt24_metrics", "per-metric tau-b, d, tie credit and picks"), ("wmt24_leaders", "leaders by tau-b and by d"), ("wmt24_splits_summary", "500 held-out document splits")):

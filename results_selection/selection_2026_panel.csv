@@ -1,0 +1,3 @@
+leaderboard,ng_tau,ng_d,diff,tau_leaders,d_leaders
+2026 Gemini Decision 1 | relevance,0.45131234889195043,0.47522813298006644,0.023915784088116017,{'integer': 500},{'weighted': 500}
+2026 Gemini Decision 1 | consistency,0.8589673325281301,0.9657001417670384,0.10673280923890817,{'integer': 500},{'weighted': 500}

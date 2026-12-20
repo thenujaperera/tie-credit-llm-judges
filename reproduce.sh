@@ -56,6 +56,12 @@ $PY -I scripts/downstream/predict_cost.py $O/downstream scripts/published_rescor
 echo '{}' > $O/downstream/tables_check.json
 $PY -I scripts/downstream/make_tables_downstream.py $O/downstream $O/downstream/tables_check.json > $O/downstream/claims_log.txt
 
+if [ "${1:-}" != "quick" ]; then
+step "7b2. Held-out judge selection on all 20 leaderboards, 8 rules, cluster bootstrap (frozen plan scripts/selection/PROTOCOL.md) - slow, about 10 minutes"
+$PY -I scripts/selection/select_all.py $X/geval/results $X/wang/data/summeval.json $X/shen $X/chiang/results \
+    results_current_judge/decision_gemini-decision-1_scores.csv scripts/published_rescore/leaderboards.csv $O/selection > /dev/null
+fi
+
 step "7c. Second benchmark: WMT24 en-de best-of-17 selection (frozen protocol in scripts/wmt24/PROTOCOL.md; no API calls)"
 mkdir -p $O/wmt24
 if [ -d $X/mt-metrics-eval-v2/wmt24 ]; then $PY -I scripts/wmt24/wmt24_select.py $X/mt-metrics-eval-v2/wmt24 $O/wmt24 > /dev/null; else echo "no WMT24 data, skipping"; fi
