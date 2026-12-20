@@ -28,6 +28,7 @@ cp results_current_judge/decision_gemini-decision-1_cache.jsonl $O/current/
 $PY scripts/current_judge/run_current_judge.py --judge decision --model gemini-decision-1 --aspects relevance consistency \
     --geval-dir $X/geval/results --out $O/current --max-calls 0
 $PY scripts/current_judge/analyse_current_judge.py $O/current/decision_gemini-decision-1_scores.csv > $O/current/log.txt
+$PY -I scripts/repro/check_gemini_cache.py results_current_judge $O/current/cache_check.json > /dev/null   # repeats, failed answers, missing scores
 
 step "6. Appendix B: rounding ordinary models on the UCI wine data (Table XVII)"
 for c in red white; do
