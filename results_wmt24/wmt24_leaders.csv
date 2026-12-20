@@ -1,0 +1,3 @@
+board,tau_b_leader,d_leader,same_leader,pick_mqm_tau_b_leader,pick_mqm_d_leader,diff_d_minus_tau
+L1,gemba_esa-src,MetricX-24-QE-src,False,-1.8950674638512777,-1.5900216919739696,0.3050457718773081
+L2,gemba_esa-src,metametrics_mt_mqm_hybrid_kendall-refA,False,-1.8950674638512777,-1.5636297903109184,0.33143767354035925

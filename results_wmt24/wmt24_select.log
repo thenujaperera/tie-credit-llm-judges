@@ -1,0 +1,59 @@
+MQM raw range: -100.0 -0.0 | share <=0: 1.0
+MQM stored as negative penalty: already higher = better, used as is
+segments: 998 total, 487 with all 17 MQM, 461 kept (dropped 26 constant-MQM; 511 lack full MQM)
+documents: 171 total, 169 contain kept segments
+L1 size 11 | L2 size 32
+named contrast: gemba_esa-src vs MetricX-24-Hybrid-QE-src
+MetricX-24-Hybrid-QE-src range: -31.82087516784668 0.028961215168237686 (mt-metrics-eval stores metrics higher = better; MetricX is stored negated)
+sanity: max |tau_b - scipy kendalltau(b)| per segment: XCOMET-QE-src 1.11e-16, gemba_esa-src 2.22e-16
+(a) L1: tau-b leader gemba_esa-src (pick -1.8951) | d leader MetricX-24-QE-src (pick -1.5900) | diff +0.3050
+(a) L2: tau-b leader gemba_esa-src (pick -1.8951) | d leader metametrics_mt_mqm_hybrid_kendall-refA (pick -1.5636) | diff +0.3314
+(b) L1: mean diff +0.2917 | >0 0.996 <0 0.004 =0 0.000
+    leader pairs (tau-b, d) on train halves: [(('gemba_esa-src', 'MetricX-24-QE-src'), 356), (('gemba_esa-src', 'XCOMET-QE-src'), 78), (('gemba_esa-src', 'MetricX-24-Hybrid-QE-src'), 64), (('gemba_esa-src', 'CometKiwi-XXL-src'), 2)]
+(b) L2: mean diff +0.2945 | >0 0.834 <0 0.022 =0 0.144
+    leader pairs (tau-b, d) on train halves: [(('gemba_esa-src', 'metametrics_mt_mqm_hybrid_kendall-refA'), 409), (('metametrics_mt_mqm_hybrid_kendall-refA', 'metametrics_mt_mqm_hybrid_kendall-refA'), 71), (('gemba_esa-src', 'MetricX-24-Hybrid-refA'), 9), (('gemba_esa-src', 'XCOMET-refA'), 5), (('gemba_esa-src', 'MetricX-24-refA'), 5)]
+(c) CIs: {"L1": [0.08208722523319163, 0.5287922200914487], "L2": [-0.06258155046370359, 0.632162828737957]} {"pick_mqm": [-0.5798360374251272, -0.07391614805580375], "tau_b": [0.044575927387733194, 0.09549004742558247], "d": [-0.0830294269912363, -0.02098301490359293], "TC": [0.10408546390427505, 0.12712446002859884]}
+(c/d) contrast: {
+ "pick_mqm": {
+  "gemba": -1.8950674638512777,
+  "B": -1.5707158351409976,
+  "delta_gemba_minus_B": -0.3243516287102801
+ },
+ "p_best": {
+  "gemba": 0.5443654446796593,
+  "B": 0.5900216919739696,
+  "delta_gemba_minus_B": -0.04565624729431028
+ },
+ "tau_b": {
+  "gemba": 0.3863843190288329,
+  "B": 0.31686972484615633,
+  "delta_gemba_minus_B": 0.06951459418267658
+ },
+ "d": {
+  "gemba": 0.37082828804764845,
+  "B": 0.4230640837011987,
+  "delta_gemba_minus_B": -0.05223579565355024
+ },
+ "tau_rand": {
+  "gemba": 0.27074989224393625,
+  "B": 0.3167692524520565,
+  "delta_gemba_minus_B": -0.04601936020812025
+ },
+ "TC": {
+  "gemba": 0.11563442678489662,
+  "B": 0.00010047239409982918,
+  "delta_gemba_minus_B": 0.11553395439079679
+ },
+ "tie_share": {
+  "gemba": 0.4838905193313768,
+  "B": 0.001212198545361743,
+  "delta_gemba_minus_B": 0.482678320786015
+ }
+}
+(d): {
+ "gemba_mean_top_set_size": 10.149674620390455,
+ "gemba_p_human_best": 0.5443654446796593,
+ "gemba_pick_mqm_random_tiebreak": -1.8950674638512777,
+ "gemba_pick_mqm_ties_broken_by_B": -1.6075921908893709,
+ "B_pick_mqm": -1.5707158351409976
+}

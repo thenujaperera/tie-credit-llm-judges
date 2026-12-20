@@ -43,6 +43,20 @@ for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "
     same(f"{O}/downstream/{f}.csv", f"results_downstream/{f}.csv", lab + " (Tables VIII-XII)")
 
 
+print("Second benchmark (WMT24 en-de):")
+if os.path.exists(f"{O}/wmt24/wmt24_metrics.csv"):
+    for f, lab in (("wmt24_metrics", "per-metric tau-b, d, tie credit and picks"), ("wmt24_leaders", "leaders by tau-b and by d"), ("wmt24_splits_summary", "500 held-out document splits")):
+        same(f"{O}/wmt24/{f}.csv", f"results_wmt24/{f}.csv", lab)
+    def close(a, b):
+        if isinstance(a, dict): return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+        if isinstance(a, list): return len(a) == len(b) and all(close(x, y) for x, y in zip(a, b))
+        if isinstance(a, float): return abs(a - b) <= 1e-9 * max(1.0, abs(b))
+        return a == b
+    good = close(json.load(open(f"{O}/wmt24/wmt24_contrast.json")), json.load(open("results_wmt24/wmt24_contrast.json"))); ok &= good
+    print(f"  {'OK  ' if good else 'DIFF'}  gemba_esa vs MetricX-24-Hybrid-QE contrast (wmt24_contrast.json)")
+else:
+    print("  SKIP  no WMT24 data downloaded")
+
 print("Paper tables rebuilt from the fresh CSVs:")
 if os.path.exists(f"{O}/rescore/rescore_all.csv"):
     T = f"{O}/tables.json"
