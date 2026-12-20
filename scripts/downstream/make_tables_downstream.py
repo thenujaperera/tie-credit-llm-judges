@@ -7,7 +7,7 @@ import numpy as np, pandas as pd
 
 d, out = sys.argv[1], sys.argv[2]
 L = pd.read_csv(f"{d}/leader_cost.csv"); P = pd.read_csv(f"{d}/downstream_pairs.csv")
-CF = pd.read_csv(f"{d}/leader_crossfit.csv"); TB = pd.read_csv(f"{d}/tiebreak.csv"); PS = json.load(open(f"{d}/prediction_summary.json"))
+CF = pd.read_csv(f"{d}/leader_crossfit.csv"); TB = pd.read_csv(f"{d}/tiebreak.csv"); TI = pd.read_csv(f"{d}/tiebreak_independent.csv"); PS = json.load(open(f"{d}/prediction_summary.json"))
 SP = pd.read_csv(f"{d}/select_by_tau_splits.csv")
 T = json.load(open(out))
 NAME = {"mode": "mode of 20", "mean": "mean of 20", "ChatGPT stars": "GPT-3.5 stars", "bart_score_cnn_src_hypo": "BARTScore-CNN",
@@ -50,12 +50,14 @@ for (src, asp), g in SP.groupby(["source", "aspect"], sort=False):
                 f"{g.ties_tau.mean():.2f} / {g.ties_d.mean():.2f} | {g.bon_tau.mean():.2f} / {g.bon_d.mean():.2f} | {100*worse:.0f}% |")
 T["TABLE_SELECT"] = "\n".join(rows)
 # ---- Table: leader chosen on a half, cost split into tie loss and order, and ties broken by a second signal
-rows = ["| Leaderboard | Leaders differ | Cross-fit cost | τ-b pick worse / better | Cost from ties | Cost from order | Cost, 2nd-signal tie-break |", "|---|---|---|---|---|---|---|"]
+rows = ["| Leaderboard | Leaders differ | Cross-fit cost | τ-b pick worse / better | Cost from ties | Cost from order | Cost, τ-b leader's ties broken by BERTScore | Cost, both leaders' ties broken by BERTScore |", "|---|---|---|---|---|---|---|---|"]
 for r in L.itertuples():
     c = CF[(CF.study == r.study) & (CF.aspect == r.aspect)].iloc[0]; t = TB[(TB.study == r.study) & (TB.aspect == r.aspect)]
-    tb = f"{t.cost_second.iloc[0]:+.3f}" if len(t) else "n/a"
-    rows.append(f"| {STUDY[r.study]} {ASP[r.aspect]} | {100*c.differ:.0f}% | {c.cost_mean:+.3f} | {100*c.tau_pick_worse:.0f}% / {100*c.tau_pick_better:.0f}% | {r.cost_from_ties:+.3f} | {r.cost_from_order:+.3f} | {tb} |")
-rows.append(f"| Mean | {100*CF.differ.mean():.0f}% | {CF.cost_mean.mean():+.3f} | {100*CF.tau_pick_worse.mean():.0f}% / {100*CF.tau_pick_better.mean():.0f}% | {L.cost_from_ties.mean():+.3f} | {L.cost_from_order.mean():+.3f} | {TB.cost_second.mean():+.3f} |")
+    i = TI[(TI.study == r.study) & (TI.aspect == r.aspect) & (TI.signal == "bert_score_f")].iloc[0]
+    s1 = "*" if (i.cost_tau_broken_lo > 0 or i.cost_tau_broken_hi < 0) else ""; s2 = "*" if (i.cost_both_broken_lo > 0 or i.cost_both_broken_hi < 0) else ""
+    rows.append(f"| {STUDY[r.study]} {ASP[r.aspect]} | {100*c.differ:.0f}% | {c.cost_mean:+.3f} | {100*c.tau_pick_worse:.0f}% / {100*c.tau_pick_better:.0f}% | {r.cost_from_ties:+.3f} | {r.cost_from_order:+.3f} | {i.cost_tau_broken:+.3f}{s1} | {i.cost_both_broken:+.3f}{s2} |")
+TIb = TI[TI.signal == "bert_score_f"]
+rows.append(f"| Mean | {100*CF.differ.mean():.0f}% | {CF.cost_mean.mean():+.3f} | {100*CF.tau_pick_worse.mean():.0f}% / {100*CF.tau_pick_better.mean():.0f}% | {L.cost_from_ties.mean():+.3f} | {L.cost_from_order.mean():+.3f} | {TIb.cost_tau_broken.mean():+.3f} | {TIb.cost_both_broken.mean():+.3f} |")
 T["TABLE_CROSSFIT"] = "\n".join(rows)
 
 # ---- Table: can the cost be predicted?
@@ -83,6 +85,10 @@ claims = dict(
     cost_from_ties_mean=float(L.cost_from_ties.mean()), cost_from_order_mean=float(L.cost_from_order.mean()),
     ties_exceed_cost=int((L.cost_from_ties > L.cost - 1e-12).sum()), order_favours_tau=int((L.cost_from_order <= 1e-12).sum()),
     tb_n=len(TB), tb_cost_max=float(TB.cost_second.abs().max()), tb_cost_random_mean=float(TB.cost_random.mean()), tb_cost_second_mean=float(TB.cost_second.mean()),
+    ti=json.loads(TI.groupby("signal").agg(cost_random=("cost_random", "mean"), cost_tau_broken=("cost_tau_broken", "mean"), cost_both_broken=("cost_both_broken", "mean"),
+        tau_broken_sig_pos=("cost_tau_broken_lo", lambda v: int((v > 0).sum())), tau_broken_sig_neg=("cost_tau_broken_hi", lambda v: int((v < 0).sum())),
+        both_sig_pos=("cost_both_broken_lo", lambda v: int((v > 0).sum())), both_sig_neg=("cost_both_broken_hi", lambda v: int((v < 0).sum())),
+        both_d_ahead=("cost_both_broken", lambda v: int((v > 5e-4).sum())), both_tau_ahead=("cost_both_broken", lambda v: int((v < -5e-4).sum()))).to_json(orient="index")),
     pred_n=PS["n"], pred_method_n=PS["method_n"], pred_method_r2=PS["method_r2"], pred_method_rho=PS["method_spearman"], pred_method_slope=PS["method_slope"],
     pred_loso_r2=PS["two_var_loso_r2"], pred_two_var_r2=PS["two_var_r2"], pred_disagree_n=PS["disagree"]["n"],
     pred_tie_rho_all=PS["x_tie"]["spearman"], pred_tc_rho_all=PS["x_tc"]["spearman"], pred_tie_rho_dis=PS["disagree"]["x_tie_spearman"], pred_tc_rho_dis=PS["disagree"]["x_tc_spearman"],

@@ -39,7 +39,7 @@ for c in ("ktas", "red", "white"):
 print("Downstream cost (best-of-16, system ranking, selection by tau-b) vs fresh run (equal to 1e-9; last-digit float differences are not DIFFs):")
 for f, lab in (("downstream_methods", "per-method uses"), ("downstream_pairs", "pairwise comparisons, 206 rows"), ("leader_cost", "9 leaderboards whose leader changes"),
                ("select_by_tau_variants", "read-outs of one judge"), ("select_by_tau_splits", "500 half-splits x 6 settings"),
-               ("leader_crossfit", "leaders chosen on a half, scored on the other half"), ("tiebreak", "ties broken by a second signal"), ("prediction", "predictors of the cost, 206 comparisons")):
+               ("leader_crossfit", "leaders chosen on a half, scored on the other half"), ("tiebreak", "ties broken by a related second signal"), ("tiebreak_independent", "ties broken by BERTScore or ROUGE-L, independent of both leaders"), ("prediction", "predictors of the cost, 206 comparisons")):
     same(f"{O}/downstream/{f}.csv", f"results_downstream/{f}.csv", lab + " (Tables VIII-XII)")
 
 changed = subprocess.run(["git", "status", "--porcelain", "results_200"], capture_output=True, text=True).stdout.strip()
