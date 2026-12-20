@@ -56,5 +56,9 @@ $PY -I scripts/downstream/predict_cost.py $O/downstream scripts/published_rescor
 echo '{}' > $O/downstream/tables_check.json
 $PY -I scripts/downstream/make_tables_downstream.py $O/downstream $O/downstream/tables_check.json > $O/downstream/claims_log.txt
 
+step "7c. Second benchmark: WMT24 en-de best-of-17 selection (frozen protocol in scripts/wmt24/PROTOCOL.md; no API calls)"
+mkdir -p $O/wmt24
+if [ -d $X/mt-metrics-eval-v2/wmt24 ]; then $PY -I scripts/wmt24/wmt24_select.py $X/mt-metrics-eval-v2/wmt24 $O/wmt24 > /dev/null; else echo "no WMT24 data, skipping"; fi
+
 step "8. Compare everything with the shipped files and the paper tables"
 $PY scripts/verify_reproduction.py $O

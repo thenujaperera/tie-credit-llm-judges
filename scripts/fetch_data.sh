@@ -23,4 +23,10 @@ if [ ! -f wine/winequality-red.csv ]; then
   mkdir -p wine && curl -sSL -o wine/wine.zip https://archive.ics.uci.edu/static/public/186/wine+quality.zip \
     && unzip -o -q wine/wine.zip -d wine || echo "WARNING: wine download failed; Appendix B wine rows will be skipped"
 fi
+# WMT24 MT metrics (mt-metrics-eval v2; the old Google Cloud link is retired), second benchmark, about 0.9 GB
+if [ ! -d mt-metrics-eval-v2/wmt24 ]; then
+  curl -sSL -o mt-metrics-eval-v2.tgz https://data.statmt.org/wmt26/mt-metrics-eval-v2.tgz \
+    && tar -xzf mt-metrics-eval-v2.tgz --wildcards "*wmt24/*" && rm -f mt-metrics-eval-v2.tgz \
+    || echo "WARNING: WMT24 download failed; the WMT24 step will be skipped"
+fi
 echo "inputs ready in external/"
