@@ -112,6 +112,30 @@ if cur_fp != "-":
         add("2026 Gemini Decision 1", r.aspect, "integer", r.doc, r.system, r.integer, r.human)
         add("2026 Gemini Decision 1", r.aspect, "weighted", r.doc, r.system, r.weighted, r.human)
 
+# ---- Chiang & Lee: same candidates for every prompt variant
+# Their released files miss a few outputs (up to 30 of 1,600 per SummEval file, 7 of 360 per Topical-Chat file), not
+# the same ones for every variant. Keep, in each document, only the outputs that every variant of that aspect rated
+# (matched by system id, in a fixed order), and only documents that every variant has, so that compared judges pick
+# from the same candidates. (Added 20 Dec 2026 after the clean reproduction; changes Chiang & Lee values by <= 0.03.)
+ALIGN_LOG = []
+for _st in ("Chiang & Lee SummEval", "Chiang & Lee Topical-Chat"):
+    for _asp in sorted({a for (s, a, _) in M if s == _st}):
+        _ms = sorted(m for (s, a, m) in M if s == _st and a == _asp)
+        _docs = set.intersection(*[set(M[(_st, _asp, m)]) for m in _ms])
+        _dropped_out = 0
+        for m in _ms:
+            for k in list(M[(_st, _asp, m)]):
+                if k not in _docs: del M[(_st, _asp, m)][k]
+        for k in _docs:
+            ids = [[str(x) for x in M[(_st, _asp, m)][k][0]] for m in _ms]
+            assert all(len(x) == len(set(x)) for x in ids), (_st, _asp)
+            common = sorted(set.intersection(*[set(x) for x in ids]))
+            for m, x in zip(_ms, ids):
+                sid, pp, hh = M[(_st, _asp, m)][k]; pos = {v: i for i, v in enumerate(x)}
+                _dropped_out += len(x) - len(common)
+                M[(_st, _asp, m)][k] = ([sid[pos[c]] for c in common], [pp[pos[c]] for c in common], [hh[pos[c]] for c in common])
+        ALIGN_LOG.append((_st, _asp, len(_ms), len(_docs), _dropped_out))
+
 # ---------------- per-document best-of-n values ----------------
 def per_doc(m, keys):
     """Arrays over docs: human score of the judge's pick (exact random tie-break), best human, mean human,

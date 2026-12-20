@@ -61,11 +61,11 @@ rows.append(f"| Mean | {100*CF.differ.mean():.0f}% | {CF.cost_mean.mean():+.3f} 
 T["TABLE_CROSSFIT"] = "\n".join(rows)
 
 # ---- Table: can the cost be predicted?
-D_ = PS["disagree"]; nm_ = dict(x_tie="Predicted extra tie loss (top-set size and rating spread)", x_top="Gap in tied top-set size", x_tc="Gap in tie credit", x_ties="Gap in share of tied pairs")
-rows = ["| Predictor (τ-b's choice minus the other) | All %d: ρ [95%% CI] | Sign right (n = %d) | The %d disagreements: ρ | Sign right |" % (PS["n"], PS["x_tie"]["sign_n"], D_["n"]), "|---|---|---|---|---|"]
+D_ = PS["disagree"]; nm_ = dict(x_tie="Predicted extra tie loss (top-set size and rating spread)", x_top="Baseline: gap in tied top-set size only", x_tc="Gap in tie credit", x_ties="Gap in share of tied pairs")
+rows = ["| Predictor (τ-b's choice minus the other) | All %d: ρ | Sign right (n = %d) | The %d disagreements: ρ | Sign right |" % (PS["n"], PS["x_tie"]["sign_n"], D_["n"]), "|---|---|---|---|---|"]
 for c in ("x_tie", "x_top", "x_tc", "x_ties"):
-    p = PS[c]; rows.append(f"| {nm_[c]} | {p['spearman']:.2f} [{p['lo']:.2f}, {p['hi']:.2f}] | {100*p['sign_agree']:.0f}% | {D_[c + '_spearman']:.2f} | {100*D_[c + '_sign']:.0f}% |")
-p = PS["x_dtau"]; rows.append(f"| Gap in τ-b (always positive: τ-b chose the larger) | {p['spearman']:.2f} [{p['lo']:.2f}, {p['hi']:.2f}] | n/a | n/a | n/a |")
+    p = PS[c]; rows.append(f"| {nm_[c]} | {p['spearman']:.2f} | {100*p['sign_agree']:.0f}% | {D_[c + '_spearman']:.2f} | {100*D_[c + '_sign']:.0f}% |")
+p = PS["x_dtau"]; rows.append(f"| Gap in τ-b (always positive: τ-b chose the larger) | {p['spearman']:.2f} | n/a | n/a | n/a |")
 T["TABLE_PREDICT"] = "\n".join(rows)
 json.dump(T, open(out, "w"), ensure_ascii=False, indent=1)
 
