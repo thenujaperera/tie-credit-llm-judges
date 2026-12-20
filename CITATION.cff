@@ -5,6 +5,8 @@ authors:
   - family-names: Perera
     given-names: Thenuja
     affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
-version: 1.0.0
+    orcid: "https://orcid.org/0009-0004-4027-3107"
+version: 1.2.0
+date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/thenujaperera/tie-credit-llm-judges"
